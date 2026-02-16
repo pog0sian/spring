@@ -13,6 +13,7 @@ GET("$baseUrl/$path") {
     Assertions.assertThat(code).isEqualTo(200)
     Assertions.assertThat(responseBody).contains("\"text\"")
     println(responseBody)
+
 }
 
 POST("$baseUrl/$path") {

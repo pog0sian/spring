@@ -1,0 +1,53 @@
+info:
+  name: Create User
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base_url}}/greeting"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "David",
+        "surname": "Pogosyan"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        test("Статус ответа должен быть 201", function() {
+          expect(res.status).to.equal(201);
+        });
+
+        test("Поле 'text' существует и не является пустым", function() {
+          const data = res.body;
+          
+          expect(data).to.have.property("text");
+          
+          expect(data.text).to.be.a('string');
+          
+          expect(data.text.length).to.be.greaterThan(0);
+        })
+
+        test("Поле 'id' существует и не является пустым", function() {
+          const data = res.body;
+          
+          expect(data).to.have.property("id");
+          
+          expect(data.id).to.be.a('string');
+          
+          expect(data.text.length).to.be.greaterThan(0);
+          
+          bru.setVar("user_id", data.id)
+          
+        })
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
